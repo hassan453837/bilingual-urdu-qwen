@@ -11,6 +11,7 @@ Supports:
 from __future__ import annotations
 
 import argparse
+import inspect
 import json
 import math
 import os
@@ -149,7 +150,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--num-proc",
         type=int,
-        default=1,
+        default=1 if os.name == "nt" else min(4, os.cpu_count() or 1),
         help="Number of processes for dataset tokenization/packing.",
     )
     return parser.parse_args()
@@ -397,6 +398,16 @@ def main() -> None:
     model, use_fp16, use_bf16 = build_model(args)
 
     optim_name = "paged_adamw_8bit" if args.mode == "qlora" else "adamw_torch"
+    ta_params = inspect.signature(TrainingArguments.__init__).parameters
+    if "warmup_ratio" in ta_params:
+        warmup_kwargs: dict[str, Any] = {"warmup_ratio": args.warmup_ratio}
+    else:
+        steps_per_epoch = max(1, math.ceil(len(train_packed) / max(1, args.batch_size * args.grad_accum)))
+        total_steps = args.max_steps if args.max_steps > 0 else max(1, int(steps_per_epoch * args.epochs))
+        warmup_kwargs = {
+            "warmup_steps": max(1, int(total_steps * args.warmup_ratio)) if args.warmup_ratio > 0 else 0
+        }
+
     training_args = TrainingArguments(
         output_dir=str(output_dir),
         num_train_epochs=args.epochs,
@@ -405,7 +416,6 @@ def main() -> None:
         per_device_eval_batch_size=args.eval_batch_size,
         gradient_accumulation_steps=args.grad_accum,
         learning_rate=args.lr,
-        warmup_ratio=args.warmup_ratio,
         weight_decay=args.weight_decay,
         lr_scheduler_type="cosine",
         logging_steps=args.logging_steps,
@@ -421,6 +431,7 @@ def main() -> None:
         report_to="none",
         seed=args.seed,
         dataloader_pin_memory=torch.cuda.is_available(),
+        **warmup_kwargs,
     )
 
     collator = DataCollatorForLanguageModeling(tokenizer=tokenizer, mlm=False)
