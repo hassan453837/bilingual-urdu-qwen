@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Large data & model artifacts (keep directory structure, ignore large files)
+data/
+checkpoints/
+outputs/
+wandb/
+*.bin
+*.safetensors
+*.pt
+*.jsonl
+*.txt
+!requirements.txt
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
