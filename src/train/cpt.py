@@ -36,6 +36,7 @@ from transformers import (
     TrainingArguments,
     set_seed,
 )
+from transformers.trainer_utils import get_last_checkpoint
 
 
 QWEN_LORA_TARGETS = [
@@ -152,6 +153,11 @@ def parse_args() -> argparse.Namespace:
         type=int,
         default=1 if os.name == "nt" else min(4, os.cpu_count() or 1),
         help="Number of processes for dataset tokenization/packing.",
+    )
+    parser.add_argument(
+        "--no-resume",
+        action="store_true",
+        help="Start fresh instead of auto-resuming from the latest checkpoint in --output-dir.",
     )
     return parser.parse_args()
 
@@ -443,8 +449,12 @@ def main() -> None:
         data_collator=collator,
     )
 
-    print("[CPT] Starting training...")
-    train_result = trainer.train()
+    last_checkpoint = None if args.no_resume else get_last_checkpoint(str(output_dir))
+    if last_checkpoint is not None:
+        print(f"[CPT] Resuming from checkpoint: {last_checkpoint}")
+    else:
+        print("[CPT] Starting training...")
+    train_result = trainer.train(resume_from_checkpoint=last_checkpoint)
     eval_metrics = trainer.evaluate()
     eval_loss = eval_metrics.get("eval_loss")
     eval_ppl = math.exp(eval_loss) if eval_loss is not None and eval_loss < 20 else None
