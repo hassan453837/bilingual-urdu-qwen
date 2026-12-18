@@ -1,6 +1,6 @@
 # Project Status — Bilingual (Urdu–English) Compact LLM (`Qwen2.5-0.5B`)
 
-> **Last Updated:** 2026-12-18
+> **Last Updated:** 2026-12-18 20:58 PKT
 
 ---
 
@@ -27,10 +27,12 @@
 - [x] Run `python -m src.data.build_cpt_mixes` (`mix_70ur_30en.jsonl`, `mix_80ur_20en.jsonl`, `mix_90ur_10en.jsonl`, `dataset_stats.json`).
 - [x] Run `python -m src.data.prepare_sft_dataset` (`38,000` train samples, `2,000` val samples).
 
-### Stage 2: Continual Pre-Training — CPT (Member 2)
-- [ ] Implement `src/train/cpt.py` for `Qwen/Qwen2.5-0.5B` using `transformers` + `peft` (LoRA/QLoRA or full fine-tuning).
-- [ ] Train CPT on the primary mix and Q1 ablation mixes (`100% UR`, `75/25`, `50/50`).
-- [ ] Log training/validation loss curves and save CPT checkpoints.
+### Stage 2: Continual Pre-Training — CPT (Member 2) — **CODE IMPLEMENTED & VERIFIED** *(Full runs pending on Colab/GPU)*
+- [x] Installed required training dependencies (`transformers`, `datasets`, `tokenizers`, `huggingface_hub`, `peft`, `accelerate`, `bitsandbytes`) into `hamza-ai-ml-env` (preserving `torch 2.5.1+cu121`) and updated `requirements.txt`.
+- [x] Implemented `src/train/cpt.py` for `Qwen/Qwen2.5-0.5B` next-token prediction using `transformers` + `peft` (`qlora`, `lora`, and `full` modes), sequence packing, deterministic `--ur-ratio` Q1 ablation resampling from `data/cpt/mix_80ur_20en.jsonl`, validation perplexity calculation, and automatic `loss_curve.png` / `training_metrics.json` export.
+- [x] Implemented `src/train/plot_curves.py` to overlay and compare train/validation loss curves across Q1 ablation runs.
+- [x] Verified end-to-end QLoRA CPT pipeline and `--ur-ratio` resampling on local GTX 1650 Ti (4 GB VRAM) using `data/cpt/mix_80ur_20en.jsonl`.
+- [ ] Run full-epoch CPT on `mix_80ur_20en.jsonl` and Q1 ablation mixes (`100% UR`, `75/25`, `50/50`) on Colab/Kaggle GPU (`--mode lora` or `qlora`, `--block-size 1024`) and save final CPT checkpoints.
 
 ### Stage 3: Supervised Fine-Tuning — SFT (Member 3)
 - [ ] Implement `src/train/sft.py` using `trl` (`SFTTrainer`) with ChatML template.
