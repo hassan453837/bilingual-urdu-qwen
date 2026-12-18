@@ -289,6 +289,10 @@ def build_model(args: argparse.Namespace) -> tuple[Any, bool, bool]:
     use_fp16 = has_cuda and not use_bf16
     compute_dtype = torch.bfloat16 if use_bf16 else (torch.float16 if use_fp16 else torch.float32)
 
+    world_size = int(os.environ.get("WORLD_SIZE", "1"))
+    local_rank = int(os.environ.get("LOCAL_RANK", "0"))
+    is_ddp = world_size > 1
+
     if args.mode == "qlora":
         if not has_cuda:
             raise RuntimeError("QLoRA mode requires a CUDA GPU. Use --mode lora or --mode full on CPU.")
@@ -301,7 +305,7 @@ def build_model(args: argparse.Namespace) -> tuple[Any, bool, bool]:
         model = AutoModelForCausalLM.from_pretrained(
             args.model_name,
             quantization_config=bnb_config,
-            device_map="auto",
+            device_map={"": local_rank} if is_ddp else "auto",
         )
         model = prepare_model_for_kbit_training(
             model, use_gradient_checkpointing=not args.no_gradient_checkpointing
@@ -310,7 +314,7 @@ def build_model(args: argparse.Namespace) -> tuple[Any, bool, bool]:
         model = AutoModelForCausalLM.from_pretrained(
             args.model_name,
             torch_dtype=compute_dtype,
-            device_map="auto" if has_cuda else None,
+            device_map=None if is_ddp else ("auto" if has_cuda else None),
         )
         if not args.no_gradient_checkpointing:
             model.gradient_checkpointing_enable()
@@ -403,16 +407,21 @@ def main() -> None:
     print(f"[CPT] Loading model in '{args.mode}' mode...")
     model, use_fp16, use_bf16 = build_model(args)
 
+    world_size = int(os.environ.get("WORLD_SIZE", "1"))
     optim_name = "paged_adamw_8bit" if args.mode == "qlora" else "adamw_torch"
     ta_params = inspect.signature(TrainingArguments.__init__).parameters
     if "warmup_ratio" in ta_params:
         warmup_kwargs: dict[str, Any] = {"warmup_ratio": args.warmup_ratio}
     else:
-        steps_per_epoch = max(1, math.ceil(len(train_packed) / max(1, args.batch_size * args.grad_accum)))
+        steps_per_epoch = max(
+            1, math.ceil(len(train_packed) / max(1, args.batch_size * args.grad_accum * world_size))
+        )
         total_steps = args.max_steps if args.max_steps > 0 else max(1, int(steps_per_epoch * args.epochs))
         warmup_kwargs = {
             "warmup_steps": max(1, int(total_steps * args.warmup_ratio)) if args.warmup_ratio > 0 else 0
         }
+
+    ddp_kwargs: dict[str, Any] = {"ddp_find_unused_parameters": False} if world_size > 1 else {}
 
     training_args = TrainingArguments(
         output_dir=str(output_dir),
@@ -437,6 +446,7 @@ def main() -> None:
         report_to="none",
         seed=args.seed,
         dataloader_pin_memory=torch.cuda.is_available(),
+        **ddp_kwargs,
         **warmup_kwargs,
     )
 
@@ -461,29 +471,31 @@ def main() -> None:
 
     final_dir = output_dir / "final"
     trainer.save_model(str(final_dir))
-    tokenizer.save_pretrained(str(final_dir))
 
-    metrics_payload = {
-        "args": vars(args),
-        "data_meta": data_meta,
-        "train_blocks": len(train_packed),
-        "val_blocks": len(val_packed),
-        "train_metrics": train_result.metrics,
-        "eval_metrics": eval_metrics,
-        "eval_perplexity": eval_ppl,
-        "log_history": trainer.state.log_history,
-    }
-    metrics_path = output_dir / "training_metrics.json"
-    metrics_path.write_text(json.dumps(metrics_payload, indent=2), encoding="utf-8")
+    if trainer.is_world_process_zero():
+        tokenizer.save_pretrained(str(final_dir))
 
-    curve_path = output_dir / "loss_curve.png"
-    save_loss_curve(trainer.state.log_history, curve_path)
+        metrics_payload = {
+            "args": vars(args),
+            "data_meta": data_meta,
+            "train_blocks": len(train_packed),
+            "val_blocks": len(val_packed),
+            "train_metrics": train_result.metrics,
+            "eval_metrics": eval_metrics,
+            "eval_perplexity": eval_ppl,
+            "log_history": trainer.state.log_history,
+        }
+        metrics_path = output_dir / "training_metrics.json"
+        metrics_path.write_text(json.dumps(metrics_payload, indent=2), encoding="utf-8")
 
-    print(f"[CPT] Done! Final model saved to: {final_dir}")
-    print(f"[CPT] Metrics saved to: {metrics_path}")
-    print(f"[CPT] Loss curve saved to: {curve_path}")
-    if eval_ppl is not None:
-        print(f"[CPT] Final Val Loss={eval_loss:.4f}, Val PPL={eval_ppl:.2f}")
+        curve_path = output_dir / "loss_curve.png"
+        save_loss_curve(trainer.state.log_history, curve_path)
+
+        print(f"[CPT] Done! Final model saved to: {final_dir}")
+        print(f"[CPT] Metrics saved to: {metrics_path}")
+        print(f"[CPT] Loss curve saved to: {curve_path}")
+        if eval_ppl is not None:
+            print(f"[CPT] Final Val Loss={eval_loss:.4f}, Val PPL={eval_ppl:.2f}")
 
 
 if __name__ == "__main__":
