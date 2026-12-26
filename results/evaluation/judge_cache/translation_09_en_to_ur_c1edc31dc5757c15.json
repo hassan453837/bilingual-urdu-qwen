@@ -1,0 +1,61 @@
+{
+  "signature": "c1edc31dc5757c1540cca2342fdbdc2bad1320a19483ada3b7b47e6d9ed41209",
+  "prompt_id": "translation_09_en_to_ur",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Instruct",
+    "B": "CPT+SFT",
+    "C": "Base",
+    "D": "Direct-SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 2,
+      "fluency": 1,
+      "reason": "The answer is nonsensical repeated characters, not a translation of the prompt."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 2,
+      "fluency": 2,
+      "reason": "Provides an irrelevant apology in Urdu, does not translate the given sentence."
+    },
+    {
+      "label": "C",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "The text is unrelated Persian-like content, not an Urdu translation of the prompt."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 2,
+      "fluency": 2,
+      "reason": "Irrelevant Urdu response, does not contain the required translation."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.048493391,
+    "prompt_tokens": 870,
+    "prompt_time": 0.014312337,
+    "completion_tokens": 348,
+    "completion_time": 0.446880444,
+    "total_tokens": 1218,
+    "total_time": 0.461192781,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 159
+    }
+  }
+}

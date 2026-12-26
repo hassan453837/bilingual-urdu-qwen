@@ -1,0 +1,58 @@
+{
+  "signature": "b2fe08f156efc21a784e371010430db4d432d50ae1729cbf94a98f8ba87c1bed",
+  "prompt_id": "summarization_03_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Base",
+    "B": "Direct-SFT",
+    "C": "Instruct",
+    "D": "CPT+SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 5,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Contains all key facts but exceeds the two‑sentence limit."
+    },
+    {
+      "label": "B",
+      "correctness": 2,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "Repeats content excessively and adds false information about the bakery paying for waste."
+    },
+    {
+      "label": "C",
+      "correctness": 3,
+      "instruction_following": 4,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Mostly correct but introduces an inaccurate claim of no issues with refunds."
+    },
+    {
+      "label": "D",
+      "correctness": 2,
+      "instruction_following": 1,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "Adds false details, repeats excessively, and far exceeds length limit."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.210421176,
+    "prompt_tokens": 918,
+    "prompt_time": 0.021123003,
+    "completion_tokens": 416,
+    "completion_time": 0.557519809,
+    "total_tokens": 1334,
+    "total_time": 0.578642812,
+    "completion_tokens_details": {
+      "reasoning_tokens": 233
+    }
+  }
+}

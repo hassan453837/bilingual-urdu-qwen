@@ -1,0 +1,61 @@
+{
+  "signature": "203e92e7d468f1f365bfcd2af575b4146dbb1dc75c62ea5f3cbc152cc92d0b00",
+  "prompt_id": "translation_03_en_to_ur",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Base",
+    "B": "Direct-SFT",
+    "C": "Instruct",
+    "D": "CPT+SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 2,
+      "reason": "Provides English text unrelated to the required Urdu translation."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 2,
+      "fluency": 1,
+      "reason": "Urdu output is repetitive gibberish and does not convey the source meaning."
+    },
+    {
+      "label": "C",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 2,
+      "fluency": 1,
+      "reason": "Urdu text is nonsensical and does not translate the given sentence."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 2,
+      "fluency": 1,
+      "reason": "Urdu output is incoherent and does not reflect the source content."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.048610379,
+    "prompt_tokens": 638,
+    "prompt_time": 0.017385365,
+    "completion_tokens": 350,
+    "completion_time": 0.474797718,
+    "total_tokens": 988,
+    "total_time": 0.492183083,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 165
+    }
+  }
+}

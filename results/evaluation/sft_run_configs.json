@@ -1,0 +1,60 @@
+{
+  "cpt_sft": {
+    "name": "cpt_sft",
+    "base_model": "Qwen/Qwen2.5-0.5B",
+    "adapter": "/kaggle/working/inputs/cpt/checkpoints/cpt/mix_80ur_20en/final",
+    "train": "/kaggle/working/sft_fixed/train.jsonl",
+    "val": "/kaggle/working/sft_fixed/val.jsonl",
+    "out": "/kaggle/working/cpt_sft",
+    "full_ft": false,
+    "lora_r": 32,
+    "lora_alpha": 64,
+    "lora_dropout": 0.05,
+    "lr": 0.0002,
+    "epochs": 2.0,
+    "max_len": 1024,
+    "bs": 8,
+    "grad_accum": 4,
+    "max_train": 0,
+    "seed": 42,
+    "final_eval": {
+      "eval_loss": 1.1899945735931396,
+      "eval_runtime": 138.648,
+      "eval_samples_per_second": 14.425,
+      "eval_steps_per_second": 1.803,
+      "eval_entropy": 1.1568424298763276,
+      "eval_mean_token_accuracy": 0.6880881540775299,
+      "eval_num_tokens": 24849718.0,
+      "epoch": 2.0
+    }
+  },
+  "direct_sft": {
+    "name": "direct_sft",
+    "base_model": "Qwen/Qwen2.5-0.5B",
+    "adapter": null,
+    "train": "/kaggle/working/sft_fixed/train.jsonl",
+    "val": "/kaggle/working/sft_fixed/val.jsonl",
+    "out": "/kaggle/working/direct_sft",
+    "full_ft": false,
+    "lora_r": 32,
+    "lora_alpha": 64,
+    "lora_dropout": 0.05,
+    "lr": 0.0002,
+    "epochs": 2.0,
+    "max_len": 1024,
+    "bs": 8,
+    "grad_accum": 4,
+    "max_train": 0,
+    "seed": 42,
+    "final_eval": {
+      "eval_loss": 1.1863335371017456,
+      "eval_runtime": 142.4052,
+      "eval_samples_per_second": 14.044,
+      "eval_steps_per_second": 1.756,
+      "eval_entropy": 1.156344242334366,
+      "eval_mean_token_accuracy": 0.6894701900482177,
+      "eval_num_tokens": 24849718.0,
+      "epoch": 2.0
+    }
+  }
+}

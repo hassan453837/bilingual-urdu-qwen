@@ -1,0 +1,61 @@
+{
+  "signature": "5cf72a9bd3f039cd57cd720648e1425771affad1299de78863437ba67bb29c55",
+  "prompt_id": "summarization_02_ur",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Instruct",
+    "B": "CPT+SFT",
+    "C": "Direct-SFT",
+    "D": "Base"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Answer is unrelated English/Arabic gibberish, fails all criteria."
+    },
+    {
+      "label": "B",
+      "correctness": 2,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "Provides Urdu text but repeats original instead of a concise two‑sentence summary; facts present but not properly condensed."
+    },
+    {
+      "label": "C",
+      "correctness": 2,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "Similar to B with redundant repetition; facts retained but not summarized as required."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 3,
+      "fluency": 1,
+      "reason": "Nonsensical repeated Urdu word, no factual content, does not follow task."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.089207104,
+    "prompt_tokens": 915,
+    "prompt_time": 0.01542606,
+    "completion_tokens": 372,
+    "completion_time": 0.515949942,
+    "total_tokens": 1287,
+    "total_time": 0.531376002,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 174
+    }
+  }
+}

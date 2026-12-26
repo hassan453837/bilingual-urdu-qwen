@@ -1,0 +1,58 @@
+{
+  "signature": "1529ae9aab575b9bbb639940929ed7537d22a25d6ec0e0e0831d3ac863133587",
+  "prompt_id": "summarization_03_ur",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Base",
+    "B": "CPT+SFT",
+    "C": "Instruct",
+    "D": "Direct-SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Nonsensical repeated words, no summary."
+    },
+    {
+      "label": "B",
+      "correctness": 2,
+      "instruction_following": 3,
+      "language_consistency": 5,
+      "fluency": 3,
+      "reason": "Urdu summary but incomplete and cuts off, missing some facts."
+    },
+    {
+      "label": "C",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 2,
+      "reason": "Provided English text instead of Urdu target language."
+    },
+    {
+      "label": "D",
+      "correctness": 2,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 2,
+      "reason": "Contains repeated irrelevant lines, not a concise summary."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.048502537,
+    "prompt_tokens": 918,
+    "prompt_time": 0.021033935,
+    "completion_tokens": 227,
+    "completion_time": 0.303383804,
+    "total_tokens": 1145,
+    "total_time": 0.324417739,
+    "completion_tokens_details": {
+      "reasoning_tokens": 55
+    }
+  }
+}

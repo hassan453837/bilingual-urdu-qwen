@@ -1,0 +1,58 @@
+{
+  "signature": "1c30a324e6987e2b15d3123c51f190f18e934e2e1fb10fd6678db70153dcab35",
+  "prompt_id": "qa_03_ur",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Instruct",
+    "B": "Direct-SFT",
+    "C": "Base",
+    "D": "CPT+SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 2,
+      "fluency": 2,
+      "reason": "Answer is incoherent, does not provide the required single-sentence reason; fails to follow task."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 2,
+      "fluency": 2,
+      "reason": "Content is irrelevant and does not give the correct reason; does not follow instructions."
+    },
+    {
+      "label": "C",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 2,
+      "fluency": 1,
+      "reason": "Nonsense repetition, no answer, fails task."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 2,
+      "fluency": 2,
+      "reason": "Repeats question without providing the required reason; does not satisfy task."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.267559915,
+    "prompt_tokens": 826,
+    "prompt_time": 0.018955676,
+    "completion_tokens": 270,
+    "completion_time": 0.350130379,
+    "total_tokens": 1096,
+    "total_time": 0.369086055,
+    "completion_tokens_details": {
+      "reasoning_tokens": 80
+    }
+  }
+}

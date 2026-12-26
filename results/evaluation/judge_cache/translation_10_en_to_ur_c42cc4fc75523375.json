@@ -1,0 +1,58 @@
+{
+  "signature": "c42cc4fc755233750167864dd795af355946ef5bd8bdafdbea4e72e5c1c3d6fe",
+  "prompt_id": "translation_10_en_to_ur",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Instruct",
+    "B": "Direct-SFT",
+    "C": "CPT+SFT",
+    "D": "Base"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Irrelevant nonsense, not a translation, wrong language and incoherent."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Gibberish, unrelated content, not a translation."
+    },
+    {
+      "label": "C",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Unrelated English text, does not translate the prompt."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Repeated irrelevant content, not a translation of the given sentence."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.211516912,
+    "prompt_tokens": 758,
+    "prompt_time": 0.059979717,
+    "completion_tokens": 276,
+    "completion_time": 0.326759827,
+    "total_tokens": 1034,
+    "total_time": 0.386739544,
+    "completion_tokens_details": {
+      "reasoning_tokens": 96
+    }
+  }
+}

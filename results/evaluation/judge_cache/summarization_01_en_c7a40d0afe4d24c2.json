@@ -1,0 +1,58 @@
+{
+  "signature": "c7a40d0afe4d24c2756713d4284a174d312fd55e8a02f52d3366d4094f75500b",
+  "prompt_id": "summarization_01_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Base",
+    "B": "Direct-SFT",
+    "C": "CPT+SFT",
+    "D": "Instruct"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 3,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Contains all key facts but repeats them and uses three sentences, exceeding the two‑sentence limit."
+    },
+    {
+      "label": "B",
+      "correctness": 2,
+      "instruction_following": 1,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "Repeats content excessively, adds irrelevant statements, and far exceeds length limit."
+    },
+    {
+      "label": "C",
+      "correctness": 2,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Introduces additional, unsupported details and repeats information, violating the concise summary requirement."
+    },
+    {
+      "label": "D",
+      "correctness": 5,
+      "instruction_following": 5,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Provides a concise two‑sentence summary preserving all key facts without extra information."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.089905493,
+    "prompt_tokens": 912,
+    "prompt_time": 0.020599754,
+    "completion_tokens": 390,
+    "completion_time": 0.511298887,
+    "total_tokens": 1302,
+    "total_time": 0.531898641,
+    "completion_tokens_details": {
+      "reasoning_tokens": 195
+    }
+  }
+}

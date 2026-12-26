@@ -1,0 +1,61 @@
+{
+  "signature": "6ee48c88e6747135b94bc23b6f9478b8b0307d05fb8041061ddf1167c14a5f3c",
+  "prompt_id": "summarization_09_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Direct-SFT",
+    "B": "Instruct",
+    "C": "Base",
+    "D": "CPT+SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 3,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 3,
+      "reason": "Facts are correct but answer is far longer than two sentences, repetitive."
+    },
+    {
+      "label": "B",
+      "correctness": 2,
+      "instruction_following": 5,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Adds unsupported details about efficiency and profitability, altering meaning."
+    },
+    {
+      "label": "C",
+      "correctness": 5,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "All key facts present but uses three sentences, exceeding the two‑sentence limit."
+    },
+    {
+      "label": "D",
+      "correctness": 3,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 3,
+      "reason": "Repeats content excessively and adds redundant phrasing; exceeds length limit."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.266972129,
+    "prompt_tokens": 944,
+    "prompt_time": 0.149017546,
+    "completion_tokens": 386,
+    "completion_time": 0.551048561,
+    "total_tokens": 1330,
+    "total_time": 0.700066107,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 201
+    }
+  }
+}

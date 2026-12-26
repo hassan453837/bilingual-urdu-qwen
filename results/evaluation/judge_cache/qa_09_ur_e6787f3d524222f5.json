@@ -1,0 +1,58 @@
+{
+  "signature": "e6787f3d524222f5d6395457b3fee82096cdc8903f556d41096de19e0fbf5653",
+  "prompt_id": "qa_09_ur",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Instruct",
+    "B": "CPT+SFT",
+    "C": "Base",
+    "D": "Direct-SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 2,
+      "reason": "Answer is in English, unrelated to the question, and does not provide the missing element."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 4,
+      "fluency": 3,
+      "reason": "Answer is in Urdu but merely repeats 'water' options, does not address the missing important thing."
+    },
+    {
+      "label": "C",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 2,
+      "fluency": 1,
+      "reason": "Gibberish mix of Urdu and unrelated metadata, fails to answer the question."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 4,
+      "fluency": 2,
+      "reason": "Urdu text but incomplete and does not state the missing factor (light)."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.089032823,
+    "prompt_tokens": 880,
+    "prompt_time": 0.022993618,
+    "completion_tokens": 428,
+    "completion_time": 0.575190784,
+    "total_tokens": 1308,
+    "total_time": 0.598184402,
+    "completion_tokens_details": {
+      "reasoning_tokens": 228
+    }
+  }
+}

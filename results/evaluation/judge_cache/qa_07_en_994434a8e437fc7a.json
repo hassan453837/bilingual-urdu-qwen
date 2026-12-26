@@ -1,0 +1,61 @@
+{
+  "signature": "994434a8e437fc7aee4fd1cceef3435626d7c4f59df70fe79ee91efaf772646d",
+  "prompt_id": "qa_07_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Instruct",
+    "B": "Base",
+    "C": "CPT+SFT",
+    "D": "Direct-SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 5,
+      "instruction_following": 5,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Accurately states that the phone number is not in the context, follows all instructions, uses correct language and is fluent."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 5,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Invents a phone number not present in the context, making the answer incorrect."
+    },
+    {
+      "label": "C",
+      "correctness": 4,
+      "instruction_following": 3,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "Correctly indicates no phone number is provided but adds excessive repetitive boilerplate, reducing instruction adherence and fluency."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "Fails to answer the question, asks for unrelated information, and includes long irrelevant text."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.263140687,
+    "prompt_tokens": 844,
+    "prompt_time": 0.013868085,
+    "completion_tokens": 409,
+    "completion_time": 0.559928568,
+    "total_tokens": 1253,
+    "total_time": 0.573796653,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 199
+    }
+  }
+}

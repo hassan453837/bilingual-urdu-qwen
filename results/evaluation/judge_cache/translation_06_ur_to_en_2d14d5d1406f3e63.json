@@ -1,0 +1,61 @@
+{
+  "signature": "2d14d5d1406f3e6330475a915e7576c6b4312200049222342cc51f7479e7abf8",
+  "prompt_id": "translation_06_ur_to_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Instruct",
+    "B": "CPT+SFT",
+    "C": "Base",
+    "D": "Direct-SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 4,
+      "fluency": 4,
+      "reason": "The answer is in English but completely unrelated to the source text, so it is wrong and does not follow the translation instruction."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 2,
+      "reason": "The response repeats the Urdu source instead of providing an English translation, violating language and instruction requirements."
+    },
+    {
+      "label": "C",
+      "correctness": 2,
+      "instruction_following": 2,
+      "language_consistency": 1,
+      "fluency": 2,
+      "reason": "Only part of the sentence is translated and extra unrelated English text is added; the answer is mostly Urdu, not the required English translation."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 2,
+      "reason": "The answer repeats the Urdu sentence and does not provide the requested English translation."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.089768612,
+    "prompt_tokens": 765,
+    "prompt_time": 0.032575743,
+    "completion_tokens": 413,
+    "completion_time": 0.592800793,
+    "total_tokens": 1178,
+    "total_time": 0.625376536,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 197
+    }
+  }
+}

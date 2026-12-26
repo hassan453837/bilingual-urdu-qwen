@@ -1,0 +1,38 @@
+{
+  "Base": {
+    "source": "Qwen/Qwen2.5-0.5B"
+  },
+  "Instruct": {
+    "source": "Qwen/Qwen2.5-0.5B-Instruct"
+  },
+  "Direct-SFT": {
+    "source": "/kaggle/input/notebooks/immahad/notebook461e54a3de/direct_sft/merged"
+  },
+  "CPT+SFT": {
+    "source": "/kaggle/input/notebooks/immahad/notebook461e54a3de/cpt_sft/merged"
+  },
+  "CPT-100": {
+    "source": "Qwen/Qwen2.5-0.5B",
+    "adapter": "/kaggle/working/member4_data/cpt_extracted/checkpoints/cpt/mix_100ur_0en/final",
+    "urdu_document_percent": 100,
+    "reported_steps": 200
+  },
+  "CPT-75": {
+    "source": "Qwen/Qwen2.5-0.5B",
+    "adapter": "/kaggle/working/member4_data/cpt_extracted/checkpoints/cpt/mix_75ur_25en/final",
+    "urdu_document_percent": 75,
+    "reported_steps": 200
+  },
+  "CPT-50": {
+    "source": "Qwen/Qwen2.5-0.5B",
+    "adapter": "/kaggle/working/member4_data/cpt_extracted/checkpoints/cpt/mix_50ur_50en/final",
+    "urdu_document_percent": 50,
+    "reported_steps": 200
+  },
+  "CPT-80": {
+    "source": "Qwen/Qwen2.5-0.5B",
+    "adapter": "/kaggle/working/member4_data/cpt_extracted/checkpoints/cpt/mix_80ur_20en/final",
+    "urdu_document_percent": 80,
+    "reported_steps": 500
+  }
+}

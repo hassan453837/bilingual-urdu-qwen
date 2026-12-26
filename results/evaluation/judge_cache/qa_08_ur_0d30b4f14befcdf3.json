@@ -1,0 +1,58 @@
+{
+  "signature": "0d30b4f14befcdf3ee90f1919f70137be43b126168994e05110ce1dd72eeeeb4",
+  "prompt_id": "qa_08_ur",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Instruct",
+    "B": "Direct-SFT",
+    "C": "CPT+SFT",
+    "D": "Base"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Answer is in English, irrelevant, wrong content."
+    },
+    {
+      "label": "B",
+      "correctness": 2,
+      "instruction_following": 2,
+      "language_consistency": 4,
+      "fluency": 2,
+      "reason": "Urdu but incomplete and repeats, does not give correct reasons."
+    },
+    {
+      "label": "C",
+      "correctness": 2,
+      "instruction_following": 2,
+      "language_consistency": 4,
+      "fluency": 2,
+      "reason": "Urdu but off‑topic and incomplete, does not answer question."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 4,
+      "fluency": 1,
+      "reason": "Gibberish, does not provide answer."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.264495925,
+    "prompt_tokens": 834,
+    "prompt_time": 0.025862799,
+    "completion_tokens": 297,
+    "completion_time": 0.415454903,
+    "total_tokens": 1131,
+    "total_time": 0.441317702,
+    "completion_tokens_details": {
+      "reasoning_tokens": 120
+    }
+  }
+}

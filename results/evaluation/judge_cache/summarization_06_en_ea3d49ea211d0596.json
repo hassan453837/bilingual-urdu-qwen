@@ -1,0 +1,61 @@
+{
+  "signature": "ea3d49ea211d059693467ab3ab12aaae655ba7fda5da8cc68a5abfe80d8943d4",
+  "prompt_id": "summarization_06_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "CPT+SFT",
+    "B": "Direct-SFT",
+    "C": "Instruct",
+    "D": "Base"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 3,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 3,
+      "reason": "Key facts present but repeated excessively, exceeds two-sentence limit, contains stray punctuation."
+    },
+    {
+      "label": "B",
+      "correctness": 2,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 3,
+      "reason": "Repeats content, adds inaccurate statement about emergency care not being implemented, exceeds length limit."
+    },
+    {
+      "label": "C",
+      "correctness": 5,
+      "instruction_following": 5,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Accurate summary within two sentences, clear and concise."
+    },
+    {
+      "label": "D",
+      "correctness": 5,
+      "instruction_following": 5,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Accurate summary within two sentences, well‑formed English."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.048024064,
+    "prompt_tokens": 974,
+    "prompt_time": 0.026147585,
+    "completion_tokens": 393,
+    "completion_time": 0.54001573,
+    "total_tokens": 1367,
+    "total_time": 0.566163315,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 205
+    }
+  }
+}

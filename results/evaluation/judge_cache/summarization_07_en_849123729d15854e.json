@@ -1,0 +1,61 @@
+{
+  "signature": "849123729d15854e25314711bc32479bc9c47eb22bbd0e04b26f092710960ad3",
+  "prompt_id": "summarization_07_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "CPT+SFT",
+    "B": "Base",
+    "C": "Direct-SFT",
+    "D": "Instruct"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 2,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Correct facts but overly long and adds unnecessary repetition, violating length constraint."
+    },
+    {
+      "label": "B",
+      "correctness": 5,
+      "instruction_following": 5,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Accurately summarizes in two sentences, meets all requirements."
+    },
+    {
+      "label": "C",
+      "correctness": 3,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "Facts are correct but answer is excessively repetitive and exceeds length limit."
+    },
+    {
+      "label": "D",
+      "correctness": 5,
+      "instruction_following": 5,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Concise single-sentence summary preserving key facts, fully compliant."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.047863477,
+    "prompt_tokens": 922,
+    "prompt_time": 0.01679906,
+    "completion_tokens": 357,
+    "completion_time": 0.476062078,
+    "total_tokens": 1279,
+    "total_time": 0.492861138,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 175
+    }
+  }
+}

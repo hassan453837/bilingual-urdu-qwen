@@ -1,0 +1,61 @@
+{
+  "signature": "f1fc7e02f848c3be97370b7893f5ca3ea5938c320c8efe7403204533a9335353",
+  "prompt_id": "summarization_06_ur",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Direct-SFT",
+    "B": "Base",
+    "C": "Instruct",
+    "D": "CPT+SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 3,
+      "instruction_following": 4,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Mostly correct summary, stays in Urdu, fluent, but adds unnecessary commentary."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 5,
+      "fluency": 1,
+      "reason": "Nonsensical repetition, no summary."
+    },
+    {
+      "label": "C",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 2,
+      "reason": "Wrong language (English), content unrelated to prompt."
+    },
+    {
+      "label": "D",
+      "correctness": 2,
+      "instruction_following": 3,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "Provides two Urdu sentences but introduces inaccurate fact and is incomplete."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.048489388,
+    "prompt_tokens": 856,
+    "prompt_time": 0.013879593,
+    "completion_tokens": 415,
+    "completion_time": 0.583125752,
+    "total_tokens": 1271,
+    "total_time": 0.597005345,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 239
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "signature": "03be652515dc7cc6a40a1b0f7815d0d10878baf6810c9d5e88512c6c0acd768e",
+  "prompt_id": "summarization_09_ur",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Base",
+    "B": "Instruct",
+    "C": "Direct-SFT",
+    "D": "CPT+SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Answer is nonsensical gibberish, not a summary, wrong language."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Provides unrelated English translation, does not summarize, wrong language."
+    },
+    {
+      "label": "C",
+      "correctness": 2,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 3,
+      "reason": "Uses Urdu but repeats original text and adds irrelevant content, missing concise summary."
+    },
+    {
+      "label": "D",
+      "correctness": 2,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 3,
+      "reason": "Urdu text repeats prompt and adds unrelated statements, not a proper two‑sentence summary."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.0485454,
+    "prompt_tokens": 869,
+    "prompt_time": 0.014219605,
+    "completion_tokens": 232,
+    "completion_time": 0.301291298,
+    "total_tokens": 1101,
+    "total_time": 0.315510903,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 41
+    }
+  }
+}

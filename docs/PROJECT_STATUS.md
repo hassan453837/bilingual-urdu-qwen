@@ -1,6 +1,7 @@
 # Project Status — Bilingual (Urdu–English) Compact LLM (`Qwen2.5-0.5B`)
 
-> **Last Updated:** 2026-12-18
+> **Last Updated:** 2026-12-18  
+> **Final status:** All five stages are complete. This file keeps the original working plan; see the repository `README.md` and `results/` for the final artifacts.
 
 ---
 
@@ -28,22 +29,22 @@
 - [x] Run `python -m src.data.prepare_sft_dataset` (`38,000` train samples, `2,000` val samples).
 
 ### Stage 2: Continual Pre-Training — CPT (Member 2)
-- [ ] Implement `src/train/cpt.py` for `Qwen/Qwen2.5-0.5B` using `transformers` + `peft` (LoRA/QLoRA or full fine-tuning).
-- [ ] Train CPT on the primary mix and Q1 ablation mixes (`100% UR`, `75/25`, `50/50`).
-- [ ] Log training/validation loss curves and save CPT checkpoints.
+- [x] Implement `src/train/cpt.py` for `Qwen/Qwen2.5-0.5B` using `transformers` + `peft` (LoRA/QLoRA or full fine-tuning).
+- [x] Train CPT on the primary mix and Q1 ablation mixes (`100% UR`, `75/25`, `50/50`).
+- [x] Log training/validation loss curves and save CPT checkpoints.
 
 ### Stage 3: Supervised Fine-Tuning — SFT (Member 3)
-- [ ] Implement `src/train/sft.py` using `trl` (`SFTTrainer`) with ChatML template.
-- [ ] Fine-tune the best CPT checkpoint (`CPT+SFT`).
-- [ ] Fine-tune untouched `Qwen/Qwen2.5-0.5B` directly (`Direct-SFT`) as the Research Q2 baseline.
+- [x] Implement `src/train/sft.py` using `trl` (`SFTTrainer`) with ChatML template.
+- [x] Fine-tune the best CPT checkpoint (`CPT+SFT`).
+- [x] Fine-tune untouched `Qwen/Qwen2.5-0.5B` directly (`Direct-SFT`) as the Research Q2 baseline.
 
 ### Stage 4: Evaluation & Ablation Analysis (Member 4)
-- [ ] Implement `src/eval/ppl.py` to measure Urdu & English Perplexity (PPL) before and after CPT across all mixes.
-- [ ] Curate 50+ bilingual evaluation prompts (QA, summarization, translation).
-- [ ] Implement `src/eval/judge.py` (LLM-as-a-Judge) comparing `Base`, `Instruct`, `Direct-SFT`, and `CPT+SFT`.
-- [ ] Answer Required Experimental Investigation Q1 & Q2 with quantitative tables and failure-case analysis.
+- [x] Implement `src/eval/ppl.py` to measure Urdu & English Perplexity (PPL) before and after CPT across all mixes.
+- [x] Curate 50+ bilingual evaluation prompts (QA, summarization, translation).
+- [x] Implement `src/eval/judge.py` (LLM-as-a-Judge) comparing `Base`, `Instruct`, `Direct-SFT`, and `CPT+SFT`.
+- [x] Answer Required Experimental Investigation Q1 & Q2 with quantitative tables and failure-case analysis.
 
 ### Stage 5: Demo, HF Hub & Technical Report (Member 5)
-- [ ] Build Gradio or Streamlit bilingual chat demo (`app.py`).
-- [ ] Upload final LoRA adapters / merged model weights to Hugging Face Hub.
-- [ ] Compile the 4–6 page Technical Report (dataset stats, hyperparameters, loss curves, eval results, failure analysis).
+- [x] Build Gradio or Streamlit bilingual chat demo (`app.py`).
+- [x] Upload final LoRA adapters / merged model weights to Hugging Face Hub.
+- [x] Compile the 4–6 page Technical Report (dataset stats, hyperparameters, loss curves, eval results, failure analysis).

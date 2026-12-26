@@ -1,0 +1,61 @@
+{
+  "signature": "7aed215885c7272f3879fb7ac2c9a1b4899bc1d090871b664f7f5042b1a5e8d8",
+  "prompt_id": "translation_05_en_to_ur",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Direct-SFT",
+    "B": "Base",
+    "C": "CPT+SFT",
+    "D": "Instruct"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Irrelevant nonsense, not a translation, wrong language and incoherent."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 2,
+      "reason": "Provides English text with a label, not an Urdu translation; fails language requirement."
+    },
+    {
+      "label": "C",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Content unrelated to prompt, incorrect translation and incoherent Urdu."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Gibberish, not a translation, wrong language and unreadable."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.048253654,
+    "prompt_tokens": 644,
+    "prompt_time": 0.010863904,
+    "completion_tokens": 306,
+    "completion_time": 0.407874112,
+    "total_tokens": 950,
+    "total_time": 0.418738016,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 118
+    }
+  }
+}

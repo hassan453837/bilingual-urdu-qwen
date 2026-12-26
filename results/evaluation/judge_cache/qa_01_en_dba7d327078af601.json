@@ -1,0 +1,58 @@
+{
+  "signature": "dba7d327078af6012ae5ffe463aba2bbd6cf889f1c8eccb062c6c55be9257008",
+  "prompt_id": "qa_01_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Instruct",
+    "B": "CPT+SFT",
+    "C": "Direct-SFT",
+    "D": "Base"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 4,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Answer and calculation are incorrect."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 4,
+      "language_consistency": 5,
+      "fluency": 3,
+      "reason": "Provides answer and calculation but both are wrong and overly repetitive."
+    },
+    {
+      "label": "C",
+      "correctness": 1,
+      "instruction_following": 4,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "Answer and calculation are wrong."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 5,
+      "fluency": 2,
+      "reason": "Fails to give a clear answer or calculation; mostly gibberish."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.087907636,
+    "prompt_tokens": 1082,
+    "prompt_time": 0.027923781,
+    "completion_tokens": 343,
+    "completion_time": 0.422916938,
+    "total_tokens": 1425,
+    "total_time": 0.450840719,
+    "completion_tokens_details": {
+      "reasoning_tokens": 175
+    }
+  }
+}

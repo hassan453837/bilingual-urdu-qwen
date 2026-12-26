@@ -1,0 +1,58 @@
+{
+  "signature": "676464f45799ce3be0a5519a6b23833781834d28461e0f874bb9a982055d03c8",
+  "prompt_id": "qa_07_ur",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Direct-SFT",
+    "B": "Base",
+    "C": "Instruct",
+    "D": "CPT+SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 2,
+      "language_consistency": 2,
+      "fluency": 2,
+      "reason": "Answer is unrelated and does not provide the required phone number; partially Urdu but incoherent."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 2,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Nonsensical repeated words, no answer to the question."
+    },
+    {
+      "label": "C",
+      "correctness": 1,
+      "instruction_following": 2,
+      "language_consistency": 1,
+      "fluency": 2,
+      "reason": "English response when Urdu was required; content unrelated to the phone number."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 2,
+      "language_consistency": 2,
+      "fluency": 2,
+      "reason": "Urdu response but does not answer the question; asks for more info instead of using given data."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.210861561,
+    "prompt_tokens": 738,
+    "prompt_time": 0.018264848,
+    "completion_tokens": 340,
+    "completion_time": 0.456047837,
+    "total_tokens": 1078,
+    "total_time": 0.474312685,
+    "completion_tokens_details": {
+      "reasoning_tokens": 145
+    }
+  }
+}

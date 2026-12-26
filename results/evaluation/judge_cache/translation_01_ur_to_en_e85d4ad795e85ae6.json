@@ -1,0 +1,61 @@
+{
+  "signature": "e85d4ad795e85ae6cbf52c5daebac1952bfbc05643b0d6e3d0917c8fecd3362a",
+  "prompt_id": "translation_01_ur_to_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "CPT+SFT",
+    "B": "Instruct",
+    "C": "Direct-SFT",
+    "D": "Base"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Answer is in Urdu, repeats unrelated text, does not provide English translation."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Provides English but unrelated content; does not translate the given sentence."
+    },
+    {
+      "label": "C",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Answer is in Urdu, repeats original sentence, no English translation."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Gibberish Urdu, no English translation."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.048644612,
+    "prompt_tokens": 774,
+    "prompt_time": 0.012602122,
+    "completion_tokens": 291,
+    "completion_time": 0.369373744,
+    "total_tokens": 1065,
+    "total_time": 0.381975866,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 110
+    }
+  }
+}

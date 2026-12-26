@@ -1,0 +1,50 @@
+[
+  {
+    "label": "Urdu QA: capital of Pakistan",
+    "category": "QA",
+    "language": "Urdu",
+    "prompt": "پاکستان کا دارالحکومت کیا ہے؟ مختصر جواب دیں۔"
+  },
+  {
+    "label": "English QA: capital of Pakistan",
+    "category": "QA",
+    "language": "English",
+    "prompt": "What is the capital of Pakistan? Answer in one sentence."
+  },
+  {
+    "label": "Urdu summarization",
+    "category": "Summarization",
+    "language": "Urdu",
+    "prompt": "درج ذیل کا زیادہ سے زیادہ دو اردو جملوں میں خلاصہ کریں:\nایک بیکری نے ایک ماہ دوبارہ استعمال ہونے والے ڈبے آزمائے۔ گاہکوں نے قابل واپسی ضمانتی رقم دی۔ پیکنگ کا کچرا کم ہوا مگر ڈبے دھونے میں عملے کا زیادہ وقت لگا۔"
+  },
+  {
+    "label": "English summarization",
+    "category": "Summarization",
+    "language": "English",
+    "prompt": "Summarize in two sentences: A bakery tested reusable boxes for a month. Customers paid a refundable deposit, waste fell, but staff spent more time washing the boxes."
+  },
+  {
+    "label": "Urdu to English translation",
+    "category": "Translation",
+    "language": "Urdu to English",
+    "prompt": "اس جملے کا انگریزی میں ترجمہ کریں اور صرف ترجمہ لکھیں:\nصبح کی سیر صحت کے لیے اچھی ہے۔"
+  },
+  {
+    "label": "English to Urdu translation",
+    "category": "Translation",
+    "language": "English to Urdu",
+    "prompt": "Translate into Urdu and output only the translation:\nPlease close the window before you leave."
+  },
+  {
+    "label": "Urdu math word problem",
+    "category": "Math",
+    "language": "Urdu",
+    "prompt": "ایک دکان پر تین کاپیاں ۲۴۰ روپے کی ہیں۔ پانچ کاپیاں کتنے روپے کی ہوں گی؟ سادہ حساب لکھیں۔"
+  },
+  {
+    "label": "English short explanation",
+    "category": "Writing",
+    "language": "English",
+    "prompt": "Explain in two simple sentences why clean drinking water matters for public health."
+  }
+]

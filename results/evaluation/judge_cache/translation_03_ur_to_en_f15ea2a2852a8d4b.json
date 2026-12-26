@@ -1,0 +1,61 @@
+{
+  "signature": "f15ea2a2852a8d4bad443b663d3b0bb1e556e545cfec93599a11d2ba9b7ca874",
+  "prompt_id": "translation_03_ur_to_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "CPT+SFT",
+    "B": "Base",
+    "C": "Direct-SFT",
+    "D": "Instruct"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Provides Urdu repeats instead of English translation, wrong content."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Nonsensical output, no translation."
+    },
+    {
+      "label": "C",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Repeats Urdu text, not English translation."
+    },
+    {
+      "label": "D",
+      "correctness": 2,
+      "instruction_following": 3,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "English output but meaning is incorrect; does not follow prompt to translate given sentence."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.04798007,
+    "prompt_tokens": 705,
+    "prompt_time": 0.011015731,
+    "completion_tokens": 238,
+    "completion_time": 0.345285545,
+    "total_tokens": 943,
+    "total_time": 0.356301276,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 63
+    }
+  }
+}

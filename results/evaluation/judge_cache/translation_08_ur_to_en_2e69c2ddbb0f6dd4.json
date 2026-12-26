@@ -1,0 +1,61 @@
+{
+  "signature": "2e69c2ddbb0f6dd4367346ab8cc75ad0249cc5ce99c2f155b960474b3d9de1af",
+  "prompt_id": "translation_08_ur_to_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Instruct",
+    "B": "Direct-SFT",
+    "C": "Base",
+    "D": "CPT+SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 2,
+      "fluency": 4,
+      "reason": "Provides unrelated English text, does not translate the given Urdu sentence."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 2,
+      "language_consistency": 1,
+      "fluency": 3,
+      "reason": "Mostly repeats Urdu text, no English translation; partially follows format but fails task."
+    },
+    {
+      "label": "C",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 2,
+      "fluency": 3,
+      "reason": "Mixes Urdu with unrelated English content about government; does not provide the required translation."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 2,
+      "reason": "Repeats Urdu fragments, incomplete and unrelated to translation request."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.047971673,
+    "prompt_tokens": 878,
+    "prompt_time": 0.015588285,
+    "completion_tokens": 444,
+    "completion_time": 0.562475647,
+    "total_tokens": 1322,
+    "total_time": 0.578063932,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 168
+    }
+  }
+}

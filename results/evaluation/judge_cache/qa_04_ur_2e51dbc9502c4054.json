@@ -1,0 +1,58 @@
+{
+  "signature": "2e51dbc9502c40548ea47ea0a014f89cc66e6572d80e32c728c4a9dd0ebf77a6",
+  "prompt_id": "qa_04_ur",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Direct-SFT",
+    "B": "CPT+SFT",
+    "C": "Instruct",
+    "D": "Base"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 2,
+      "fluency": 1,
+      "reason": "Answer is incomplete, contains irrelevant/incorrect content and does not provide two short sentences as requested."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 2,
+      "fluency": 1,
+      "reason": "Nonsensical Urdu, does not answer the question correctly or concisely."
+    },
+    {
+      "label": "C",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 5,
+      "reason": "Provided English sentences about summer/autumn, not the requested Urdu difference between موسم and آب و ہوا."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 2,
+      "fluency": 1,
+      "reason": "Mostly repeated prompt text with gibberish, no meaningful answer."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.091639902,
+    "prompt_tokens": 814,
+    "prompt_time": 0.01994006,
+    "completion_tokens": 352,
+    "completion_time": 0.48701532,
+    "total_tokens": 1166,
+    "total_time": 0.50695538,
+    "completion_tokens_details": {
+      "reasoning_tokens": 153
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "project": {
+    "title": "Building a Bilingual (Urdu-English) Compact Language Model",
+    "subtitle": "Continual Pre-Training and Instruction Tuning of Qwen2.5-0.5B",
+    "date": "December 2026"
+  },
+  "hero_stats": [
+    {"value": "187,948", "label": "Urdu CPT documents", "note": "cleaned train split"},
+    {"value": "85,000", "label": "English replay documents", "note": "FineWeb-Edu train split"},
+    {"value": "38,000", "label": "SFT training rows", "note": "19,011 Urdu + 18,989 English"},
+    {"value": "60", "label": "Evaluation prompts", "note": "30 bilingual pairs, 3 tasks"}
+  ],
+  "pipeline": [
+    {"stage": "Stage 1", "title": "Data curation", "text": "Cleaned and deduplicated the Urdu corpus, streamed English replay data, built four CPT mixes, and curated bilingual ChatML SFT data."},
+    {"stage": "Stage 2", "title": "Continual pre-training", "text": "Trained Qwen2.5-0.5B with LoRA next-token prediction on the 100/0, 75/25, 50/50 and 80/20 Urdu/English mixes and logged loss curves."},
+    {"stage": "Stage 3", "title": "Supervised fine-tuning", "text": "Fine-tuned the best 80/20 CPT checkpoint and the untouched base model with trl SFTTrainer using a standard ChatML template."},
+    {"stage": "Stage 4", "title": "Evaluation and ablation", "text": "Measured Urdu and English perplexity and scored 60 bilingual prompts with a blind LLM judge to answer research questions Q1 and Q2."},
+    {"stage": "Stage 5", "title": "Application and deployment", "text": "Built the Streamlit application, prepared the Hugging Face deployment package for the merged model, and compiled the technical report."}
+  ],
+  "dataset": {
+    "rows": [
+      {"component": "Urdu CPT corpus", "detail": "187,948 train | 1,915 val | 1,912 test documents (~331.8M train characters)"},
+      {"component": "English replay", "detail": "85,000 train | 2,000 val documents (FineWeb-Edu)"},
+      {"component": "CPT mixes (seed 42)", "detail": "100/0 (186,948 ur) | 75/25 (140,209 ur + 46,739 en) | 50/50 (46,514 ur + 46,521 en) | 80/20 (187,140 ur + 46,795 en)"},
+      {"component": "SFT train", "detail": "38,000 rows: 19,011 Urdu + 18,989 English (ChatML)"},
+      {"component": "SFT validation", "detail": "2,000 rows: 989 Urdu + 1,011 English"}
+    ]
+  },
+  "cpt": {
+    "model": "Qwen/Qwen2.5-0.5B",
+    "settings": [
+      {"label": "Adapter", "value": "LoRA, r = 16, alpha = 32, dropout = 0.05 on q, k, v, o, gate, up and down projections"},
+      {"label": "Sequence and optimiser", "value": "Block size 1024, learning rate 2e-4 with cosine decay and 3% warm-up, weight decay 0.01"},
+      {"label": "Batch and precision", "value": "Effective batch 16 (batch 4 x gradient accumulation 4), mixed precision, seed 42"},
+      {"label": "Budget", "value": "200 optimizer steps for 100/0, 75/25 and 50/50; 500 steps for 80/20 (3.0% to 6.2% of one epoch)"}
+    ],
+    "mixes": [
+      {"name": "Base", "ur": "-", "en": "-", "steps": "-", "val_loss": "-", "ur_ppl": "12.48", "ur_change": "0.00%", "en_ppl": "14.94", "en_change": "0.00%"},
+      {"name": "CPT-50", "ur": "46,514", "en": "46,521", "steps": "200", "val_loss": "2.398", "ur_ppl": "7.64", "ur_change": "-38.8%", "en_ppl": "14.88", "en_change": "-0.38%"},
+      {"name": "CPT-75", "ur": "140,209", "en": "46,739", "steps": "200", "val_loss": "2.217", "ur_ppl": "7.29", "ur_change": "-41.6%", "en_ppl": "14.98", "en_change": "+0.32%"},
+      {"name": "CPT-100", "ur": "186,948", "en": "0", "steps": "200", "val_loss": "2.000", "ur_ppl": "7.01", "ur_change": "-43.9%", "en_ppl": "15.57", "en_change": "+4.22%"},
+      {"name": "CPT-80", "ur": "187,140", "en": "46,795", "steps": "500", "val_loss": "1.990", "ur_ppl": "5.96", "ur_change": "-52.2%", "en_ppl": "15.08", "en_change": "+0.96%"}
+    ]
+  },
+  "sft": {
+    "settings": "LoRA r = 32, alpha = 64, dropout = 0.05, learning rate 2e-4, 2 epochs, max length 1024, batch 8 x gradient accumulation 4, completion-only loss, seed 42, trl SFTTrainer with ChatML template.",
+    "system_prompt": "Reply in the same language the user writes in: Urdu if the user writes in Urdu, English if the user writes in English.",
+    "runs": [
+      {"name": "CPT+SFT", "start": "80/20 CPT checkpoint", "val_loss": "1.190", "token_accuracy": "68.81%"},
+      {"name": "Direct-SFT", "start": "Untouched Qwen2.5-0.5B", "val_loss": "1.186", "token_accuracy": "68.95%"}
+    ],
+    "data_note": "Rows labelled Urdu in the first SFT build contained English text. They were replaced with real Urdu answers from ravithejads/alpaca_urdu (train: 19,011 Urdu + 18,989 English; validation: 989 Urdu + 1,011 English)."
+  },
+  "evaluation": {
+    "protocol": "60 authored prompts (30 bilingual pairs; QA, summarization, translation), greedy decoding, max 192 new tokens. A blind, position-randomized LLM judge (openai/gpt-oss-120b) scored correctness, instruction following, language consistency and fluency from 1 to 5. Held-out PPL used frozen 65,536-token streams (context 1024, stride 512).",
+    "q1": {
+      "question": "Does increasing the proportion of Urdu training data improve Urdu fluency at the expense of English performance?",
+      "answer": "More Urdu data improves Urdu fluency, and a measurable English cost appears at 100% Urdu. At the matched 200-step budget, Urdu PPL falls from 7.64 (50/50) to 7.29 (75/25) to 7.01 (100/0), a 38.8% to 43.9% drop from Base 12.48. English PPL changes by -0.38% (50/50), +0.32% (75/25) and +4.22% (100/0) from Base 14.94. The 80/20 mix reaches the best Urdu PPL (5.96, -52.2%) with +0.96% English PPL, but it ran for 500 steps instead of 200, so its gain mixes ratio and extra compute. At equal budgets, 75/25 gives the best balance, while 50/50 has the smallest English drift but the weakest Urdu PPL."
+    },
+    "q2": {
+      "question": "Does CPT followed by SFT outperform direct SFT of the original base model on bilingual instruction-following tasks?",
+      "answer": "On this prompt set, no clear advantage is established. Overall score is 2.31 for CPT+SFT and 2.27 for Direct-SFT. The mean paired difference is +0.0417 on the 1 to 5 scale, with a 95% bilingual-pair cluster-bootstrap interval of [-0.0417, +0.1250] and 14 wins, 37 ties and 9 losses. Because the interval includes zero, CPT+SFT does not clearly beat Direct-SFT. Both SFT runs used the same data and settings, but CPT+SFT had extra CPT compute, so this is a pipeline comparison, not an equal-compute comparison.",
+      "stats": [
+        {"label": "Mean difference", "value": "+0.0417"},
+        {"label": "95% cluster-bootstrap CI", "value": "[-0.0417, +0.1250]"},
+        {"label": "Wins / ties / losses", "value": "14 / 37 / 9"}
+      ]
+    },
+    "overall": [
+      {"model": "Base", "correctness": "1.78", "instruction_following": "1.73", "language_consistency": "2.90", "fluency": "2.27", "overall": "2.17"},
+      {"model": "Instruct", "correctness": "1.90", "instruction_following": "2.23", "language_consistency": "2.95", "fluency": "3.15", "overall": "2.56"},
+      {"model": "Direct-SFT", "correctness": "1.58", "instruction_following": "1.68", "language_consistency": "3.33", "fluency": "2.47", "overall": "2.27"},
+      {"model": "CPT+SFT", "correctness": "1.72", "instruction_following": "1.72", "language_consistency": "3.30", "fluency": "2.50", "overall": "2.31"}
+    ],
+    "by_task_language": [
+      {"model": "Base", "qa_en": "3.48", "qa_ur": "1.48", "sum_en": "4.47", "sum_ur": "1.40", "tr_en": "1.15", "tr_ur": "1.05", "overall": "2.17"},
+      {"model": "Instruct", "qa_en": "3.98", "qa_ur": "1.55", "sum_en": "4.72", "sum_ur": "1.18", "tr_en": "2.85", "tr_ur": "1.08", "overall": "2.56"},
+      {"model": "Direct-SFT", "qa_en": "3.15", "qa_ur": "2.03", "sum_en": "3.18", "sum_ur": "3.08", "tr_en": "1.10", "tr_ur": "1.08", "overall": "2.27"},
+      {"model": "CPT+SFT", "qa_en": "3.43", "qa_ur": "1.98", "sum_en": "3.25", "sum_ur": "3.08", "tr_en": "1.05", "tr_ur": "1.08", "overall": "2.31"}
+    ],
+    "findings": [
+      "Both SFT models improve Urdu summarization (3.08 vs Base 1.40 and Instruct 1.18) and Urdu QA (1.98 to 2.03 vs Base 1.48).",
+      "Qwen2.5-0.5B-Instruct stays strongest overall (2.56), driven by English QA (3.98) and English summarization (4.72).",
+      "Translation is weak for every model: scores are 1.05 to 1.15 for all Urdu-target rows and for Base/SFT English-target rows; Instruct reaches 2.85 on English-target translation, mostly with fluent but incorrect meanings."
+    ]
+  },
+  "failures": [
+    {"title": "Truncation and stop-token failure", "text": "All 60 CPT+SFT and all 60 Direct-SFT responses hit the 192-token limit, compared with 63.3% for Base and 11.7% for Instruct. The merged SFT models often do not produce the ChatML end token and keep repeating until the cap."},
+    {"title": "Hallucination and reasoning errors", "text": "CPT+SFT on qa_09_en claims that the missing condition for a pale plant was darkness and that plants cannot make oxygen without darkness. The text is fluent but wrong. Instruct translates the Urdu sentence about rain and bringing chairs inside as 'If they come back, they will be punished.'"},
+    {"title": "Code-switching and language mismatch", "text": "CPT+SFT on qa_05_en gives the correct 400-rupee calculation but adds Korean text and repeats the prompt. The script-mismatch flag was raised on 51 of 240 responses (Base 14, CPT+SFT 10, Direct-SFT 10, Instruct 17)."},
+    {"title": "Repetition and gibberish", "text": "Base Urdu summaries repeat 'hain' endlessly. CPT+SFT and Direct-SFT translation outputs often repeat the source prompt instead of translating it."},
+    {"title": "Forgetting", "text": "English summarization drops from Base 4.47 to 3.25 for CPT+SFT and 3.18 for Direct-SFT. CPT-100 also raises English PPL by +4.22%. English language consistency stays high on English tasks (about 4.8 to 5.0), so the drop is in content quality, not language choice."},
+    {"title": "Representative successes", "text": "Base summarization_07_en scores 5.0 with an exact two-sentence English summary. Direct-SFT summarization_06_ur scores 4.25 with an accurate Urdu two-sentence summary. CPT+SFT qa_05_en scores 4.5 for the correct 400-rupee calculation despite extra Korean text."}
+  ],
+  "limitations": [
+    "One training seed, a 0.5B model, and short CPT runs (200 or 500 steps, 3% to 6% of one epoch).",
+    "CPT budgets are unequal across mixes, and CPT+SFT had more total compute than Direct-SFT.",
+    "The 60-prompt benchmark contains 30 bilingual pairs, so prompts are not independent.",
+    "One LLM judge was used; blind labels reduce but do not remove judge bias.",
+    "Exact prompt-overlap checks do not prove there is no semantic leakage.",
+    "PPL measures language modelling, not task accuracy, and script-mismatch flags are heuristic.",
+    "All SFT responses hit the 192-token limit, so true quality is underestimated and stop-token behaviour must be fixed before deployment."
+  ],
+  "deployment": {
+    "model_path": "cpt_sft/merged",
+    "model_size": "1.98 GB (float32, full merged weights)",
+    "model_files": ["config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json", "generation_config.json", "chat_template.jinja", "README.md (model card)"],
+    "space_files": ["app.py", "requirements.txt", "README.md", "sample_prompts.json", "project_data.json"],
+    "env_vars": [
+      {"name": "MODEL_ID", "meaning": "Merged model repo id or local folder. Recommended value is your Hugging Face repo for the merged CPT+SFT model."},
+      {"name": "ADAPTER_ID", "meaning": "LoRA adapter repo id or local folder, used only when MODEL_ID is empty."},
+      {"name": "BASE_MODEL", "meaning": "Base model for adapter mode. Default: Qwen/Qwen2.5-0.5B."},
+      {"name": "FALLBACK_MODEL", "meaning": "Model used when no trained model is configured. Default: Qwen/Qwen2.5-0.5B-Instruct."},
+      {"name": "MAX_HISTORY_TURNS", "meaning": "Number of previous user/assistant pairs kept in the prompt. Default: 4."}
+    ]
+  },
+  "features": [
+    "Chat interface with automatic Urdu and English language direction",
+    "Model status card showing local merged model, Hub model or fallback state",
+    "Sampling presets plus temperature, top-p, max tokens, repetition penalty and history controls",
+    "Editable system prompt with reset",
+    "One-click example prompts for QA, summarization, translation and math",
+    "Generation feedback with elapsed time, token count and token-limit warning",
+    "Regenerate reply, clear conversation with confirmation and transcript download",
+    "Overview, evaluation, colored charts and deployment views"
+  ]
+}

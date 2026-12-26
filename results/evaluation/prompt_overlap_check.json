@@ -1,0 +1,4 @@
+{
+  "exact_overlap_ids": [],
+  "limitation": "Exact normalized prompts only; not semantic/pretraining leakage."
+}

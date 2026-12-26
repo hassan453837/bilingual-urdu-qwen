@@ -1,0 +1,61 @@
+{
+  "signature": "e3a4eee00708435536cd60ef6f4a0d43e04302c8c95600d5a2265bd2ffa78b0c",
+  "prompt_id": "translation_07_ur_to_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "CPT+SFT",
+    "B": "Base",
+    "C": "Instruct",
+    "D": "Direct-SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Provided repeated Urdu text, no English translation."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Nonsensical output, no translation."
+    },
+    {
+      "label": "C",
+      "correctness": 2,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "English output but does not convey the original meaning; generic placeholder text."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Repeated Urdu text, no English translation."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.048434714,
+    "prompt_tokens": 779,
+    "prompt_time": 0.01277198,
+    "completion_tokens": 286,
+    "completion_time": 0.372011992,
+    "total_tokens": 1065,
+    "total_time": 0.384783972,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 116
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "signature": "f7e63adfd164a9547d9f17939f00486e9d25a31330f32fd32cfc2b36f0c34486",
+  "prompt_id": "qa_08_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Base",
+    "B": "Direct-SFT",
+    "C": "CPT+SFT",
+    "D": "Instruct"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 5,
+      "instruction_following": 5,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Provides two clear, correct reasons in English with good grammar."
+    },
+    {
+      "label": "B",
+      "correctness": 2,
+      "instruction_following": 3,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "Repeats same point, incomplete second reason, some inaccuracies."
+    },
+    {
+      "label": "C",
+      "correctness": 2,
+      "instruction_following": 4,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "Reasons are vague/misleading and not directly addressing the question."
+    },
+    {
+      "label": "D",
+      "correctness": 5,
+      "instruction_following": 5,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Two accurate reasons, well‑structured, fully meets the task."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.267613327,
+    "prompt_tokens": 1076,
+    "prompt_time": 0.018870832,
+    "completion_tokens": 366,
+    "completion_time": 0.528654626,
+    "total_tokens": 1442,
+    "total_time": 0.547525458,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 186
+    }
+  }
+}

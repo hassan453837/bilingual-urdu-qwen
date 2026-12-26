@@ -1,0 +1,58 @@
+{
+  "signature": "debedde4efc6461520f51a749b19cabd32d24f2a7081056c6bf06865c8f2ba50",
+  "prompt_id": "qa_05_ur",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Direct-SFT",
+    "B": "CPT+SFT",
+    "C": "Base",
+    "D": "Instruct"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 2,
+      "reason": "Answer repeats wrong price and does not compute 5 copies; partially follows Urdu requirement but content is incorrect."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 2,
+      "reason": "Provides irrelevant multiple‑choice list, no correct calculation; Urdu language used but does not answer the question."
+    },
+    {
+      "label": "C",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 5,
+      "fluency": 1,
+      "reason": "Gibberish text, no answer, fails to follow task."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 3,
+      "reason": "Answer is in English while target language is Urdu and gives an unrelated statement; content is incorrect."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.26632246,
+    "prompt_tokens": 782,
+    "prompt_time": 0.025977629,
+    "completion_tokens": 360,
+    "completion_time": 0.489461818,
+    "total_tokens": 1142,
+    "total_time": 0.515439447,
+    "completion_tokens_details": {
+      "reasoning_tokens": 155
+    }
+  }
+}

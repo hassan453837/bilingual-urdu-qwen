@@ -1,0 +1,58 @@
+{
+  "signature": "003969207c0f46aaa3be4ba1b75dfc90ee53e8b8ca7777fd68b5dab4d02f7a09",
+  "prompt_id": "qa_06_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Base",
+    "B": "Direct-SFT",
+    "C": "Instruct",
+    "D": "CPT+SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 4,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Answer is incorrect (blue is not lightest). Otherwise brief, English, fluent."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "Answer is incorrect and overly verbose with irrelevant content."
+    },
+    {
+      "label": "C",
+      "correctness": 1,
+      "instruction_following": 4,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Answer is incorrect but concise and fluent English."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 3,
+      "reason": "Answer is incorrect, contradictory, and poorly organized."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.089060449,
+    "prompt_tokens": 932,
+    "prompt_time": 0.02626182,
+    "completion_tokens": 360,
+    "completion_time": 0.48405409,
+    "total_tokens": 1292,
+    "total_time": 0.51031591,
+    "completion_tokens_details": {
+      "reasoning_tokens": 184
+    }
+  }
+}

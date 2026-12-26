@@ -1,0 +1,9 @@
+{
+  "seed": 42,
+  "context": 1024,
+  "stride": 512,
+  "ppl_tokens": 65536,
+  "ppl_docs": 256,
+  "generation_tokens": 192,
+  "member3_root": "/kaggle/input/notebooks/immahad/notebook461e54a3de"
+}

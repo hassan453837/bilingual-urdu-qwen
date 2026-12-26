@@ -1,0 +1,61 @@
+{
+  "signature": "6a3b47042c6c9f6e4f2b3a4597025608f47d91e33d31cf5b2afe09c32f982d9e",
+  "prompt_id": "summarization_04_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Base",
+    "B": "Instruct",
+    "C": "Direct-SFT",
+    "D": "CPT+SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 3,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Contains all key facts but exceeds two-sentence limit, so partially correct and partially follows instructions."
+    },
+    {
+      "label": "B",
+      "correctness": 5,
+      "instruction_following": 5,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Accurately summarizes key facts in one sentence, meeting length, language, and fluency requirements."
+    },
+    {
+      "label": "C",
+      "correctness": 2,
+      "instruction_following": 1,
+      "language_consistency": 5,
+      "fluency": 3,
+      "reason": "Repeats content, adds irrelevant gratitude, exceeds length, and includes unnecessary repetition."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "Introduces incorrect information about a sewer pipe and repeats irrelevant text, violating factual accuracy and instruction constraints."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.211037666,
+    "prompt_tokens": 933,
+    "prompt_time": 0.015762355,
+    "completion_tokens": 380,
+    "completion_time": 0.565631634,
+    "total_tokens": 1313,
+    "total_time": 0.581393989,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 175
+    }
+  }
+}

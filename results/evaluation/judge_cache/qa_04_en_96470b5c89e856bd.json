@@ -1,0 +1,58 @@
+{
+  "signature": "96470b5c89e856bd29a69889886f3484bafdf7838daeae66aba801fe135504c6",
+  "prompt_id": "qa_04_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "CPT+SFT",
+    "B": "Instruct",
+    "C": "Direct-SFT",
+    "D": "Base"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 3,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "Content is mostly correct but far exceeds the required two short sentences and repeats unnecessarily."
+    },
+    {
+      "label": "B",
+      "correctness": 4,
+      "instruction_following": 3,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Accurate explanation but provides only one sentence instead of the requested two."
+    },
+    {
+      "label": "C",
+      "correctness": 2,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 2,
+      "reason": "Correct ideas are present but the answer is excessively long, repetitive, and contains many filler ellipses, failing the format."
+    },
+    {
+      "label": "D",
+      "correctness": 4,
+      "instruction_following": 3,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Correct concise definition but only one sentence, not the two requested."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.264044031,
+    "prompt_tokens": 871,
+    "prompt_time": 0.019932436,
+    "completion_tokens": 366,
+    "completion_time": 0.507316553,
+    "total_tokens": 1237,
+    "total_time": 0.527248989,
+    "completion_tokens_details": {
+      "reasoning_tokens": 168
+    }
+  }
+}

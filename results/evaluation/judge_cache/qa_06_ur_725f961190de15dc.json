@@ -1,0 +1,61 @@
+{
+  "signature": "725f961190de15dc82172bb90a7c2345e9d25f7ab23aa7452216db7c59b075f1",
+  "prompt_id": "qa_06_ur",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Base",
+    "B": "Instruct",
+    "C": "CPT+SFT",
+    "D": "Direct-SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 4,
+      "fluency": 1,
+      "reason": "The answer is nonsensical repetitive text, does not answer the question."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 2,
+      "reason": "Provides unrelated English explanation, not the required Urdu answer."
+    },
+    {
+      "label": "C",
+      "correctness": 2,
+      "instruction_following": 2,
+      "language_consistency": 3,
+      "fluency": 2,
+      "reason": "Garbled Urdu, attempts to address the question but gives incorrect/unfinished answer."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 3,
+      "fluency": 2,
+      "reason": "Incoherent Urdu text, does not answer the question."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.267100535,
+    "prompt_tokens": 1015,
+    "prompt_time": 0.017875042,
+    "completion_tokens": 373,
+    "completion_time": 0.532403432,
+    "total_tokens": 1388,
+    "total_time": 0.550278474,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 188
+    }
+  }
+}

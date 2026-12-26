@@ -1,0 +1,58 @@
+{
+  "signature": "6be65210cd727c1f0c7a5c30162979e7fd6d7095d150dccd40c8d945b98301f2",
+  "prompt_id": "summarization_05_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "CPT+SFT",
+    "B": "Direct-SFT",
+    "C": "Base",
+    "D": "Instruct"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 2,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 3,
+      "reason": "Adds many false details, repeats, exceeds length limit."
+    },
+    {
+      "label": "B",
+      "correctness": 2,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 3,
+      "reason": "Repeats content, introduces unsupported goals, exceeds length."
+    },
+    {
+      "label": "C",
+      "correctness": 5,
+      "instruction_following": 5,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Accurately summarizes within two sentences, no extra info."
+    },
+    {
+      "label": "D",
+      "correctness": 3,
+      "instruction_following": 4,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Missing detail that only eight were repaired and others recycled; implies recycling to center."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.297707797,
+    "prompt_tokens": 897,
+    "prompt_time": 0.021472984,
+    "completion_tokens": 408,
+    "completion_time": 0.558988975,
+    "total_tokens": 1305,
+    "total_time": 0.580461959,
+    "completion_tokens_details": {
+      "reasoning_tokens": 228
+    }
+  }
+}

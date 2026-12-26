@@ -1,0 +1,58 @@
+{
+  "signature": "84bd37d5576aeb18c8bca3c0bfd235982d95434816d954efedfe937ad6188a92",
+  "prompt_id": "summarization_02_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Direct-SFT",
+    "B": "CPT+SFT",
+    "C": "Base",
+    "D": "Instruct"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 2,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 3,
+      "reason": "Contains factual error (sports day held on Friday) and far exceeds length limit with filler; otherwise English and readable."
+    },
+    {
+      "label": "B",
+      "correctness": 4,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 2,
+      "reason": "Core summary is correct but includes nonsensical repeated filler, violating length and readability."
+    },
+    {
+      "label": "C",
+      "correctness": 5,
+      "instruction_following": 3,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Accurately preserves all facts, but uses three sentences instead of the required maximum of two."
+    },
+    {
+      "label": "D",
+      "correctness": 5,
+      "instruction_following": 3,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Correct facts and clear English, but also uses three sentences, exceeding the two‑sentence limit."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.004772029,
+    "prompt_tokens": 934,
+    "prompt_time": 0.021780194,
+    "completion_tokens": 447,
+    "completion_time": 0.637233537,
+    "total_tokens": 1381,
+    "total_time": 0.659013731,
+    "completion_tokens_details": {
+      "reasoning_tokens": 239
+    }
+  }
+}

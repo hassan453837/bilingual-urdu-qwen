@@ -1,0 +1,13 @@
+{
+  "n_prompts": 60,
+  "n_bilingual_content_pairs": 30,
+  "mean_delta_cpt_sft_minus_direct_sft": 0.041666666666666664,
+  "cluster_bootstrap_ci95": [
+    -0.041666666666666664,
+    0.125
+  ],
+  "wins": 14,
+  "ties": 37,
+  "losses": 9,
+  "judge_model": "openai/gpt-oss-120b"
+}

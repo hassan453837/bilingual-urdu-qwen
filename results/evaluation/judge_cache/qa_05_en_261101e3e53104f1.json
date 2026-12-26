@@ -1,0 +1,58 @@
+{
+  "signature": "261101e3e53104f1f41811a17ce7a08cd8d375c2114d3fbb0004c01c7fb7b28c",
+  "prompt_id": "qa_05_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Direct-SFT",
+    "B": "Base",
+    "C": "CPT+SFT",
+    "D": "Instruct"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 2,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "Answer is incorrect and contradictory; attempts to follow format but confusing."
+    },
+    {
+      "label": "B",
+      "correctness": 2,
+      "instruction_following": 3,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Provides unit price instead of total cost; otherwise follows language and format."
+    },
+    {
+      "label": "C",
+      "correctness": 5,
+      "instruction_following": 4,
+      "language_consistency": 4,
+      "fluency": 5,
+      "reason": "Correct total cost (400 rupees); includes extra Korean text but overall English answer is clear."
+    },
+    {
+      "label": "D",
+      "correctness": 2,
+      "instruction_following": 3,
+      "language_consistency": 5,
+      "fluency": 5,
+      "reason": "Incorrect total cost (120 rupees) but otherwise follows instructions."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.264086717,
+    "prompt_tokens": 818,
+    "prompt_time": 0.047540689,
+    "completion_tokens": 399,
+    "completion_time": 0.543010686,
+    "total_tokens": 1217,
+    "total_time": 0.590551375,
+    "completion_tokens_details": {
+      "reasoning_tokens": 210
+    }
+  }
+}

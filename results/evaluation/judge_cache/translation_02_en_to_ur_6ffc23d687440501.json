@@ -1,0 +1,61 @@
+{
+  "signature": "6ffc23d6874405010b51464851334bcf542fb678d338b6663015e1ce70443e50",
+  "prompt_id": "translation_02_en_to_ur",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Direct-SFT",
+    "B": "Base",
+    "C": "Instruct",
+    "D": "CPT+SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Provides unrelated repetitive text, not a translation."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Repeats the English sentence, no Urdu translation."
+    },
+    {
+      "label": "C",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 2,
+      "reason": "Uses wrong script/language and changes meaning."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Nonsensical content, not a translation of the prompt."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.048223847,
+    "prompt_tokens": 704,
+    "prompt_time": 0.010572038,
+    "completion_tokens": 302,
+    "completion_time": 0.390077561,
+    "total_tokens": 1006,
+    "total_time": 0.400649599,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 131
+    }
+  }
+}

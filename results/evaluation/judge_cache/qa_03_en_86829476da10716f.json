@@ -1,0 +1,58 @@
+{
+  "signature": "86829476da10716f0b2ed2048c2614c1f160abd03c899590d30f3c83006954e8",
+  "prompt_id": "qa_03_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "CPT+SFT",
+    "B": "Instruct",
+    "C": "Base",
+    "D": "Direct-SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 4,
+      "fluency": 2,
+      "reason": "Answer is incorrect (says Yes), exceeds one sentence, contains irrelevant repeated prompts."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 4,
+      "fluency": 3,
+      "reason": "Incorrect answer, longer than one sentence, but plain English."
+    },
+    {
+      "label": "C",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 4,
+      "fluency": 4,
+      "reason": "Incorrect answer, but single short sentence and clear English."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 4,
+      "fluency": 1,
+      "reason": "Incorrect answer, excessively repetitive and incoherent, violating length constraint."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.123074757,
+    "prompt_tokens": 841,
+    "prompt_time": 0.021786184,
+    "completion_tokens": 267,
+    "completion_time": 0.374997569,
+    "total_tokens": 1108,
+    "total_time": 0.396783753,
+    "completion_tokens_details": {
+      "reasoning_tokens": 84
+    }
+  }
+}

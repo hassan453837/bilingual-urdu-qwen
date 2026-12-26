@@ -1,0 +1,8 @@
+{
+  "ppl_complete": true,
+  "responses": 240,
+  "judge_scores": 240,
+  "judge_complete": true,
+  "manual_failure_review": "must be completed by the student",
+  "training_budget_verification": "must be checked against saved metadata"
+}

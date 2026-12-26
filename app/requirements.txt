@@ -1,0 +1,7 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+transformers>=4.45,<6
+peft>=0.12
+accelerate>=0.34
+streamlit>=1.36
+huggingface_hub>=1.5,<2.0

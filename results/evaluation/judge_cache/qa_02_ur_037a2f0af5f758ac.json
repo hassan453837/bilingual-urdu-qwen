@@ -1,0 +1,58 @@
+{
+  "signature": "037a2f0af5f758ac0a6b69c4a276dad972d56ae22df0b90112771e10d979e3ac",
+  "prompt_id": "qa_02_ur",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Direct-SFT",
+    "B": "CPT+SFT",
+    "C": "Base",
+    "D": "Instruct"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 2,
+      "reason": "Answer is nonsensical and does not solve the problem; follows Urdu language but fails to address task."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 2,
+      "reason": "Provides irrelevant text, does not answer the question; Urdu language present but content is incorrect."
+    },
+    {
+      "label": "C",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 5,
+      "fluency": 1,
+      "reason": "Only repeats a word, no answer; fails to follow instructions."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 3,
+      "reason": "Answer is in English, not the requested Urdu, and does not address the question."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.22784147,
+    "prompt_tokens": 786,
+    "prompt_time": 0.048721607,
+    "completion_tokens": 344,
+    "completion_time": 0.455357758,
+    "total_tokens": 1130,
+    "total_time": 0.504079365,
+    "completion_tokens_details": {
+      "reasoning_tokens": 145
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "signature": "f66747070b79064f3df743e2fe45f17c965077cf43022a67af85a6eee83c0732",
+  "prompt_id": "summarization_08_ur",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Base",
+    "B": "Instruct",
+    "C": "CPT+SFT",
+    "D": "Direct-SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Answer repeats unrelated English phrase, no summary, wrong language."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Provides English text, not an Urdu summary, content unrelated."
+    },
+    {
+      "label": "C",
+      "correctness": 3,
+      "instruction_following": 2,
+      "language_consistency": 4,
+      "fluency": 3,
+      "reason": "Keeps key facts but adds extra commentary and exceeds two‑sentence limit; Urdu language mostly correct."
+    },
+    {
+      "label": "D",
+      "correctness": 2,
+      "instruction_following": 2,
+      "language_consistency": 4,
+      "fluency": 3,
+      "reason": "Contains correct facts but includes irrelevant filler and does not meet length constraint; Urdu language acceptable."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.089047249,
+    "prompt_tokens": 943,
+    "prompt_time": 0.021619472,
+    "completion_tokens": 377,
+    "completion_time": 0.522683138,
+    "total_tokens": 1320,
+    "total_time": 0.54430261,
+    "completion_tokens_details": {
+      "reasoning_tokens": 185
+    }
+  }
+}

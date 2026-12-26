@@ -1,0 +1,263 @@
+================================================================================
+DEPLOYMENT INSTRUCTIONS - URDU/ENGLISH BILINGUAL ASSISTANT
+================================================================================
+
+WHAT YOU WILL DEPLOY
+--------------------
+1. A MODEL repo: the trained model files (CPT+SFT merged model).
+2. A SPACE repo: the Streamlit application (this folder).
+
+After that, you get a public web link for the application.
+
+CURRENT STATUS
+--------------
+  [DONE] Merged CPT+SFT model is in this project at:
+           cpt_sft/merged
+         Files: config.json, model.safetensors (about 1.98 GB), tokenizer.json,
+         tokenizer_config.json, generation_config.json, chat_template.jinja
+         and the model card README.md.
+  [DONE] Streamlit application, project data, prompts and report are ready.
+  [TO DO] Upload the merged model to Hugging Face (needs your HF token).
+  [TO DO] Create the Space and add MODEL_ID.
+
+WHAT YOU NEED BEFORE YOU START
+------------------------------
+  - A Hugging Face account: https://huggingface.co/join
+  - Python 3.10 or newer on your computer.
+  - The merged model folder: cpt_sft/merged (already in this project).
+  - A Hugging Face Write token from Step 2.
+
+DO YOU NEED OTHER DATA FOLDERS?
+-------------------------------
+No. For the application and deployment, cpt_sft/merged is enough.
+It contains the full merged weights, config, tokenizer, chat template and
+generation config. You do not need the base Qwen2.5-0.5B model, the CPT
+adapters or the other SFT output folders. The report uses the saved CPT and
+evaluation result files already present in the project.
+
+FILES IN THIS FOLDER (app/)
+--------------------------------------------
+  app.py                      -> Streamlit application.
+  requirements.txt            -> Python packages for the app.
+  README.md                   -> Space card. Keep the top YAML block.
+  sample_prompts.json         -> Example prompts in the sidebar.
+  project_data.json           -> Project facts and results shown in the views.
+  .streamlit/config.toml      -> Colored Streamlit theme (recommended).
+  upload_to_hf.py             -> Script that uploads folders to Hugging Face.
+  DEPLOYMENT_INSTRUCTIONS.txt -> This file.
+
+WHAT THE APPLICATION SHOWS
+--------------------------
+  - Chat view: bilingual chat, RTL Urdu rendering, model status card,
+    sampling presets, sliders, system prompt, example prompts, regenerate,
+    clear with confirmation, transcript download, reply time and token count.
+  - Overview view: datasets, CPT settings, SFT settings and pipeline stages.
+  - Evaluation view: Q1 and Q2 tables, colored charts of perplexity,
+    perplexity change and rubric scores, failure analysis and limitations.
+  - Deployment view: active model, repo files, variables and local run steps.
+  When run inside this project folder, the app auto-loads
+  ../cpt_sft/merged so no variable is needed for the local test.
+
+================================================================================
+STEP 1 - INSTALL THE TOOLS
+================================================================================
+Open a terminal in the app folder (app/).
+
+Run:
+  pip install -r requirements.txt
+  pip install -U huggingface_hub
+
+Check that the files are here:
+  ls
+You should see app.py, requirements.txt, README.md, sample_prompts.json,
+project_data.json, upload_to_hf.py and .streamlit.
+
+Check that the merged model is present (from app/):
+  ls ../cpt_sft/merged
+You should see config.json, model.safetensors, tokenizer.json,
+tokenizer_config.json, generation_config.json, chat_template.jinja, README.md.
+
+================================================================================
+STEP 2 - MAKE A HUGGING FACE TOKEN
+================================================================================
+1. Open https://huggingface.co/settings/tokens
+2. Click "Create new token".
+3. Choose token type: Write (or fine-grained with write access to repos).
+4. Give it a name, for example: upload-key
+5. Click "Create token".
+6. Copy the token. It starts with hf_...
+   Keep it secret. Do not share it or put it in a file in any repo.
+
+Now log in on your computer. Use ONE of these ways:
+
+Way A - Login command (recommended):
+  hf auth login
+  (Older versions: huggingface-cli login)
+  Paste the token when it asks. Press Enter for the other questions.
+
+Way B - Environment variable for this terminal only:
+  Git Bash:   export HF_TOKEN="hf_your_token_here"
+  PowerShell: $env:HF_TOKEN="hf_your_token_here"
+  CMD:        set HF_TOKEN=hf_your_token_here
+
+================================================================================
+STEP 3 - UPLOAD THE TRAINED MODEL TO HUGGING FACE (MODEL REPO)
+================================================================================
+Replace YOUR_USERNAME with your Hugging Face username.
+
+Run from the PROJECT ROOT (the main repository folder):
+  python app/upload_to_hf.py ^
+      --repo-id YOUR_USERNAME/qwen2.5-0.5b-urdu-english-cpt-sft ^
+      --folder cpt_sft/merged
+
+Or use the hf command directly:
+  hf upload YOUR_USERNAME/qwen2.5-0.5b-urdu-english-cpt-sft cpt_sft/merged .
+
+The merged folder includes README.md (model card). It uploads automatically.
+
+Check the upload:
+  https://huggingface.co/YOUR_USERNAME/qwen2.5-0.5b-urdu-english-cpt-sft
+  You should see model.safetensors, config.json, tokenizer.json and README.md.
+
+================================================================================
+STEP 4 - TEST THE APP ON YOUR COMPUTER
+================================================================================
+In the app folder (app/), start Streamlit.
+
+  streamlit run app.py
+
+Your browser opens at http://localhost:8501.
+Check these items:
+  - The model status card shows "Ready · local model".
+  - The hero badge shows "TRAINED MODEL · LOCAL".
+  - The sidebar sliders and example prompts respond.
+  - The Chat view answers in Urdu and English.
+  - The Overview, Evaluation and Deployment views show data and colored charts.
+  - The Evaluation view shows three colored charts without errors.
+
+To test the uploaded Hub model instead:
+  Git Bash:
+    export MODEL_ID="YOUR_USERNAME/qwen2.5-0.5b-urdu-english-cpt-sft"
+    streamlit run app.py
+  PowerShell:
+    $env:MODEL_ID="YOUR_USERNAME/qwen2.5-0.5b-urdu-english-cpt-sft"
+    streamlit run app.py
+
+Stop the server with Ctrl+C.
+
+================================================================================
+STEP 5 - CREATE THE SPACE
+================================================================================
+1. Open https://huggingface.co/new-space
+2. Space name: urdu-english-chat-app
+   (Full name will be YOUR_USERNAME/urdu-english-chat-app)
+3. License: Apache-2.0.
+4. SDK: choose Streamlit.
+5. Space hardware: CPU basic (free) is enough.
+6. Visibility: Public (or Private for testing).
+7. Click "Create Space".
+
+================================================================================
+STEP 6 - UPLOAD THE APP FILES TO THE SPACE
+================================================================================
+Run from inside the app folder (app/):
+  python upload_to_hf.py --repo-type space --repo-id YOUR_USERNAME/urdu-english-chat-app --folder .
+
+Or use the hf command:
+  hf upload --repo-type space YOUR_USERNAME/urdu-english-chat-app . .
+
+Then open the Space page: Files tab.
+Check that these files are at the root of the Space:
+  app.py, requirements.txt, README.md, sample_prompts.json,
+  project_data.json, .streamlit/config.toml
+
+================================================================================
+STEP 7 - ADD THE MODEL_ID VARIABLE
+================================================================================
+1. Open your Space page.
+2. Click Settings.
+3. Find "Variables and secrets".
+4. Click "New variable".
+5. Name:  MODEL_ID
+6. Value: YOUR_USERNAME/qwen2.5-0.5b-urdu-english-cpt-sft
+7. Click "Save".
+8. The Space restarts by itself. Wait for the status to become "Running".
+9. Open the app link. The hero badge should show "TRAINED MODEL · HUB".
+
+Optional variables:
+  ADAPTER_ID         LoRA adapter repo id (only when MODEL_ID is empty)
+  BASE_MODEL         Base model for adapter mode (default Qwen/Qwen2.5-0.5B)
+  FALLBACK_MODEL     Model used when no trained model is set
+  MAX_HISTORY_TURNS  Previous user/assistant pairs kept (default 4)
+
+If the model repo is private, add a Space secret named HF_TOKEN with a Read
+token.
+
+================================================================================
+STEP 8 - FINAL CHECKS
+================================================================================
+Open the public Space link and check:
+  - The Space status is "Running".
+  - The hero badge shows "TRAINED MODEL · HUB".
+  - The Chat view answers a short Urdu question and a short English question.
+  - The Evaluation view shows the tables and the colored charts.
+  - No error message appears on the page.
+
+================================================================================
+STEP 9 - TROUBLESHOOTING
+================================================================================
+Problem: "ERROR: not logged in to Hugging Face"
+Fix: Run `hf auth login` again, or set HF_TOKEN correctly in the same terminal.
+
+Problem: Upload stalls at 0.00B/s
+Fix: Check your internet connection. Stop the upload (Ctrl+C) and run the
+     Step 3 command again.
+
+Problem: "401" or "Repository not found" during upload
+Fix: Check the username and repo name. Check that the token has Write access.
+
+Problem: Space build fails with "No module named peft" or "streamlit"
+Fix: Make sure requirements.txt is at the root of the Space Files tab.
+     Then use Settings -> "Factory rebuild" to rebuild the Space.
+
+Problem: App shows "FALLBACK MODEL" on the Space
+Fix: Check the MODEL_ID variable name and spelling. The value must be a real
+     repo you uploaded. For a private repo, add the HF_TOKEN secret.
+
+Problem: App shows "FALLBACK MODEL" on your computer
+Fix: Check that ../cpt_sft/merged exists with config.json and
+     model.safetensors. Check that MODEL_ID is either empty or correct.
+
+Problem: App crashes with "Could not load any model"
+Fix: Open the Space Logs tab and read the error. Common causes:
+     - Wrong MODEL_ID.
+     - Missing model files. Re-upload the merged model folder.
+     - The repo is private and HF_TOKEN is missing.
+
+Problem: Model loads but answers repeat words or stop at the limit
+Fix: Make sure MODEL_ID points to cpt_sft/merged, not to the base model.
+     Lower temperature to 0.2 to 0.5, keep repetition penalty around 1.15
+     and raise max new tokens if the reply is cut off.
+
+Problem: First answer is slow
+Fix: The free CPU Space loads the 0.5B model slowly at start. Wait for the
+     first reply. Later replies are faster.
+
+Problem: Space is "Sleeping"
+Fix: Open the Space link to wake it. Free Spaces sleep after some idle time.
+
+================================================================================
+QUICK CHECKLIST
+================================================================================
+[ ] Token created on Hugging Face
+[ ] Logged in with hf auth login (or HF_TOKEN set)
+[ ] Merged model checked at cpt_sft/merged
+[ ] Model uploaded with upload_to_hf.py (README model card included)
+[ ] App tested locally with streamlit run app.py (LOCAL badge shown)
+[ ] Overview, Evaluation and Deployment views checked
+[ ] Space created with Streamlit SDK
+[ ] app.py, requirements.txt, README.md, sample_prompts.json, project_data.json uploaded
+[ ] Optional .streamlit/config.toml theme added
+[ ] MODEL_ID variable added in Space Settings
+[ ] Space status is Running and app answers in Urdu and English
+================================================================================

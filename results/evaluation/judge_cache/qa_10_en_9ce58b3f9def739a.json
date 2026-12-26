@@ -1,0 +1,61 @@
+{
+  "signature": "9ce58b3f9def739ae3475ed228fe7fa5476849d9fdb2778a2a04fc1fd70d8ee3",
+  "prompt_id": "qa_10_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Direct-SFT",
+    "B": "CPT+SFT",
+    "C": "Instruct",
+    "D": "Base"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 4,
+      "instruction_following": 4,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "Provides three relevant tips, mostly correct content, follows instruction, English, fluent but includes irrelevant URL fragment."
+    },
+    {
+      "label": "B",
+      "correctness": 4,
+      "instruction_following": 3,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "Three tips given, content mostly correct, but excessive repeated URLs and slight redundancy reduce instruction compliance."
+    },
+    {
+      "label": "C",
+      "correctness": 3,
+      "instruction_following": 4,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "Three tips present, but second tip about containers is less directly about reducing waste; otherwise follows format and is fluent English."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 5,
+      "fluency": 1,
+      "reason": "Does not provide any practical tips, repeats the prompt text, fails to meet task requirements."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.264407403,
+    "prompt_tokens": 1216,
+    "prompt_time": 0.022420235,
+    "completion_tokens": 438,
+    "completion_time": 0.685535121,
+    "total_tokens": 1654,
+    "total_time": 0.707955356,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 226
+    }
+  }
+}

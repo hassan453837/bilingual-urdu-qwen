@@ -1,0 +1,61 @@
+{
+  "signature": "933fcda3efdc7784221c106ccf5cef4659c0982da65a84604d6b777f86fbdbe7",
+  "prompt_id": "summarization_07_ur",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Base",
+    "B": "Instruct",
+    "C": "CPT+SFT",
+    "D": "Direct-SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 1,
+      "reason": "Gibberish text, no meaning, wrong language and format."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 1,
+      "language_consistency": 1,
+      "fluency": 2,
+      "reason": "Provides English translation unrelated to source, violates target language and content."
+    },
+    {
+      "label": "C",
+      "correctness": 3,
+      "instruction_following": 3,
+      "language_consistency": 4,
+      "fluency": 3,
+      "reason": "Urdu summary includes key facts but adds irrelevant statements and exceeds two sentences."
+    },
+    {
+      "label": "D",
+      "correctness": 2,
+      "instruction_following": 2,
+      "language_consistency": 4,
+      "fluency": 3,
+      "reason": "Urdu summary contains inaccurate additions and incomplete ending, not a concise two‑sentence summary."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.211144027,
+    "prompt_tokens": 829,
+    "prompt_time": 0.015260596,
+    "completion_tokens": 360,
+    "completion_time": 0.514122897,
+    "total_tokens": 1189,
+    "total_time": 0.529383493,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 170
+    }
+  }
+}

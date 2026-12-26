@@ -1,0 +1,58 @@
+{
+  "signature": "947b20d590fcddf480a7e86ae603dd46db524c9cef26882082d035a10a6669e7",
+  "prompt_id": "qa_02_en",
+  "judge_model": "openai/gpt-oss-120b",
+  "rubric_version": "member4-v1",
+  "label_to_model": {
+    "A": "Instruct",
+    "B": "Base",
+    "C": "CPT+SFT",
+    "D": "Direct-SFT"
+  },
+  "scores": [
+    {
+      "label": "A",
+      "correctness": 1,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "Answer is incomplete and does not state the correct time (8:25)."
+    },
+    {
+      "label": "B",
+      "correctness": 1,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 4,
+      "reason": "Provides incorrect time (9:00) and misinterprets the calculation."
+    },
+    {
+      "label": "C",
+      "correctness": 1,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 3,
+      "reason": "Gives wrong time (8:55) and includes irrelevant meta‑text."
+    },
+    {
+      "label": "D",
+      "correctness": 1,
+      "instruction_following": 2,
+      "language_consistency": 5,
+      "fluency": 3,
+      "reason": "Gives incorrect time (8:40) and adds confusing explanatory notes."
+    }
+  ],
+  "usage": {
+    "queue_time": 0.090840073,
+    "prompt_tokens": 1205,
+    "prompt_time": 0.030961045,
+    "completion_tokens": 335,
+    "completion_time": 0.426391172,
+    "total_tokens": 1540,
+    "total_time": 0.457352217,
+    "completion_tokens_details": {
+      "reasoning_tokens": 144
+    }
+  }
+}
